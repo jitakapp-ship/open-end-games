@@ -184,11 +184,13 @@
   .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);z-index:120;max-width:90vw;
     background:#fff7ec;color:#1a1410;padding:12px 18px;border-radius:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .3s}
   .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast:not(.show){opacity:0;visibility:hidden}
   .game-btn.loading{opacity:.6}
   .note.used{background:rgba(63,191,127,.15);color:#9ff0c2}
 
   .cf{position:fixed;top:-14px;width:9px;height:15px;z-index:99;pointer-events:none;border-radius:2px;animation:fall linear forwards}
   @keyframes fall{to{transform:translateY(108vh) rotate(760deg)}}
+  .company-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -412,9 +414,9 @@
   <div class="foot"><div class="powered">مقدّم من <b class="companyName"></b></div></div>
 </section>
 
-<script src="config.js?v=11"></script>
+<script src="config.js?v=12"></script>
 <script src="api.js?v=10"></script>
-<script src="game.js?v=10"></script>
+<script src="game.js?v=11"></script>
 <div id="tsBox" style="position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60"></div>
 </body>
 </html>

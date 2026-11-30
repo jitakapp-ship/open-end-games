@@ -13,6 +13,6 @@ window.APP = {
 
   COMPANY: {
     name: "Open End Technology", // اسم الشركة — يظهر أسفل كل صفحة
-    website: "",           // اختياري
+    website: "https://openend.jitakapp.com/#solutions",   // الضغط على اسم الشركة يفتح موقعنا
   },
 };

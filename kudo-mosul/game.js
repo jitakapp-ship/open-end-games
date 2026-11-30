@@ -996,7 +996,7 @@ function applyRestaurant(){
 async function init(){
   document.querySelectorAll(".companyName").forEach(el=>{
     el.textContent="";
-    if(COMPANY.website){ const a=document.createElement("a"); a.href=COMPANY.website; a.target="_blank"; a.textContent=COMPANY.name; el.appendChild(a); }
+    if(COMPANY.website){ const a=document.createElement("a"); a.href=COMPANY.website; a.target="_blank"; a.rel="noopener noreferrer"; a.className="company-link"; a.textContent=COMPANY.name; el.appendChild(a); }
     else el.textContent=COMPANY.name;
   });
   if(!window.apiReady()){ $("noRestMsg").textContent="⚙️ الإعداد ناقص بملف config.js"; return show("noRest"); }
