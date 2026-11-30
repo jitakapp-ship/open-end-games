@@ -1009,6 +1009,7 @@ async function init(){
     if(!REST) return show("noRest");
     applyRestaurant();
     const st = boot.check || {};
+    if(window.tsPrefetch) tsPrefetch();   // فحص البوتات يبدي من هسه بالخلفية
     todayPlay = st.own ? st.play : null;
     lockInfo = (st.next_at && !st.own) ? {next_at:st.next_at} : null;
     refreshHome(); show("landing");

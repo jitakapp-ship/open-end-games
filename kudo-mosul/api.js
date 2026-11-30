@@ -20,22 +20,45 @@
     s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
     document.head.appendChild(s);
   }
+  // نافذة تظهر بس إذا Cloudflare طلب من الزبون يأشّر على المربع (نادراً)
+  let tsUi = null;
+  function tsOverlay(){
+    if (tsUi) return tsUi;
+    const wrap = document.createElement("div");
+    wrap.id = "tsOverlay";
+    wrap.style.cssText = "position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:20px";
+    const card = document.createElement("div");
+    card.style.cssText = "background:#fff;color:#222;border-radius:18px;padding:18px 16px;max-width:340px;width:100%;text-align:center;font:600 15px/1.7 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)";
+    const msg = document.createElement("p");
+    msg.style.cssText = "margin:0 0 12px";
+    msg.textContent = "تأكيد سريع إنك مو روبوت — اضغط على المربع 👇";
+    const box = document.createElement("div");
+    box.id = "tsBoxInner";
+    box.style.cssText = "display:flex;justify-content:center;min-height:65px";
+    card.appendChild(msg); card.appendChild(box); wrap.appendChild(card);
+    document.body.appendChild(wrap);
+    tsUi = { wrap, box };
+    return tsUi;
+  }
+  const tsShow = on => { const u = tsOverlay(); u.wrap.style.display = on ? "flex" : "none"; };
   function tsFresh(){
     return new Promise(async (resolve, reject) => {
       tsLoad();
       for (let i = 0; i < 150 && !window.turnstile; i++) await sleep(100);
       if (!window.turnstile) return reject(new Error("bot_check_unavailable"));
-      const box = document.getElementById("tsBox") || document.body;
+      const box = tsOverlay().box;
       if (tsWidget !== null) { try { window.turnstile.remove(tsWidget); } catch (e) {} tsWidget = null; }
       const t = setTimeout(() => reject(new Error("bot_check_timeout")), 90000);
       tsWidget = window.turnstile.render(box, {
         sitekey: SITEKEY, appearance: "interaction-only", language: "ar",
-        callback: tok => { clearTimeout(t); resolve(tok); },
-        "error-callback": () => { clearTimeout(t); reject(new Error("bot_check_failed")); },
+        callback: tok => { clearTimeout(t); tsShow(false); resolve(tok); },
+        "error-callback": () => { clearTimeout(t); tsShow(false); reject(new Error("bot_check_failed")); },
+        "before-interactive-callback": () => tsShow(true),
+        "after-interactive-callback": () => tsShow(false),
       });
     });
   }
-  // نجهّز الفحص مسبقاً (لما الزبون يفتح قائمة الألعاب) حتى ما ينتظر
+  // نجهّز الفحص مسبقاً (من أول ما تنفتح الصفحة) حتى الزبون ما ينتظر لما يختار لعبة
   window.tsPrefetch = function(){
     if (!SITEKEY || mode !== "gw") return;
     if (tsPending && Date.now() - tsAt < 240000) return;
@@ -45,9 +68,10 @@
     if (!SITEKEY || mode !== "gw") return null;
     if (!tsPending || Date.now() - tsAt > 240000) { tsAt = Date.now(); tsPending = tsFresh(); }
     const p = tsPending; tsPending = null;           // التوكن يُستعمل مرة وحدة
-    try { return await p; }
-    finally { setTimeout(() => window.tsPrefetch(), 1500); }
+    return await p;                                  // ما نجهّز غيره أثناء اللعب حتى ما يطلع شي فوق اللعبة
   }
+
+  if (SITEKEY && mode === "gw" && document.getElementById("tsBox")) { try { tsLoad(); } catch (e) {} }   // صفحات الألعاب بس
 
   /* ---------- الطلبات ---------- */
   async function send(path, fn, body){
