@@ -3,43 +3,78 @@ const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const GAME_NAMES={catch:"مطر الكرسبي",delivery:"توصيل كودو السريع",xmas:"كودو البطل"};
 function applySkin(skin){}
-let S={slug:"kudo-kudo-mosul", pin:""};
-let current=null;
+let S={slug:"kudo-kudo-mosul", pin:"", session:""};
+let current=null, HB=null;
+const SKEY="kk_staff_v2";
 
 $("company").textContent=(window.APP&&APP.COMPANY&&APP.COMPANY.name)||"";
 if(S.slug) $("slugBox").classList.add("hidden");
-try{ const saved=JSON.parse(sessionStorage.getItem("staff")||"null"); if(saved&&(!S.slug||saved.slug===S.slug)) S=saved; }catch(e){}
+// جلسة الجهاز (تبقى حتى لو انسدّ المتصفح) — ما نخزن كلمة السر أبداً
+try{ const s=JSON.parse(localStorage.getItem(SKEY)||"null"); if(s&&s.slug===S.slug&&s.session) S.session=s.session; }catch(e){}
+// وضع قديم (بدون جلسات): كلمة السر بالذاكرة المؤقتة للتبويب بس
+if(!S.session){ try{ const saved=JSON.parse(sessionStorage.getItem("staff")||"null"); if(saved&&saved.slug===S.slug&&saved.pin) S.pin=saved.pin; }catch(e){} }
+const auth=()=>S.session?{p_session:S.session}:{p_pin:S.pin};
+const AUTH_ERRS={bad_pin:"كلمة السر تغيّرت — سجّل دخول من جديد", use_login:"سجّل دخول من جديد",
+  session_ended:"⚠️ تم تسجيل خروجك: دخل كاشير على جهاز ثاني، والحد 4 أجهزة بنفس الوقت."};
+function authFail(r){ if(r&&AUTH_ERRS[r.error]){ endLocal(AUTH_ERRS[r.error]); return true; } return false; }
+function endLocal(msg){
+  try{ localStorage.removeItem(SKEY); sessionStorage.removeItem("staff"); }catch(e){}
+  S.pin=""; S.session=""; if(HB){ clearInterval(HB); HB=null; }
+  $("panel").classList.add("hidden"); $("login").classList.remove("hidden");
+  $("loginNote").textContent=msg||""; $("pin").value=""; $("res").className="res"; current=null;
+}
 
 function fmt(iso){ if(!iso) return "—"; const d=new Date(iso);
   try{ return d.toLocaleString("ar-IQ",{hour:"2-digit",minute:"2-digit",day:"numeric",month:"numeric"}); }catch(e){ return d.toLocaleString(); } }
 function dayName(d){ try{ return new Date(d+"T12:00:00").toLocaleDateString("ar-IQ",{weekday:"short",day:"numeric",month:"numeric"}); }catch(e){ return d; } }
 
 async function login(){
-  const slug=(S.slug||$("slug").value).trim().toLowerCase(), pin=$("pin").value.trim();
-  if(!window.apiReady()){ $("loginErr").textContent="لازم تحط رابط ومفتاح Supabase بملف config.js"; return; }
-  if(!slug||!pin){ $("loginErr").textContent="اكتب المعرّف والرمز"; return; }
-  $("loginBtn").disabled=true; $("loginErr").textContent="";
+  const slug=S.slug, pin=$("pin").value.trim();
+  if(!window.apiReady()){ $("loginErr").textContent="الإعداد ناقص بملف config.js"; return; }
+  if(!pin){ $("loginErr").textContent="اكتب كلمة السر"; return; }
+  $("loginBtn").disabled=true; $("loginErr").textContent=""; $("loginNote").textContent="";
   try{
-    const r=await api("game_staff_check",{p_slug:slug,p_pin:pin,p_code:""});
-    if(!r||r.error){ $("loginErr").textContent="المعرّف أو الرمز غلط"; return; }
-    S={slug,pin}; try{ sessionStorage.setItem("staff",JSON.stringify(S)); }catch(e){}
-    openPanel();
+    let r;
+    try{ r=await api("game_staff_stats",{p_slug:slug,p_pin:pin,p_login:true}); }
+    catch(e){
+      if(e&&e.status===404){ r=await api("game_staff_check",{p_slug:slug,p_pin:pin,p_code:""}); }   // سيرفر قديم
+      else throw e;
+    }
+    if(!r||r.error){ $("loginErr").textContent="كلمة السر غلط"; return; }
+    $("pin").value="";
+    if(r.session){
+      S.session=r.session; S.pin="";
+      try{ localStorage.setItem(SKEY,JSON.stringify({slug,session:r.session})); }catch(e){}
+    } else {
+      S.pin=pin; S.session="";
+      try{ sessionStorage.setItem("staff",JSON.stringify({slug,pin})); }catch(e){}
+    }
+    openPanel(r.days?r:null);
+    if(r.kicked>0) flash("دخولك طلّع جهاز ثاني ما جان مستخدم (الحد "+(r.max_sessions||4)+" أجهزة).");
   }catch(e){ $("loginErr").textContent="ما كدرنا نتصل — تأكد من الإنترنت"; }
   finally{ $("loginBtn").disabled=false; }
 }
-function openPanel(){
+function flash(t){ $("codeErr").style.color="var(--warn)"; $("codeErr").textContent=t; setTimeout(()=>{ $("codeErr").style.color=""; if($("codeErr").textContent===t) $("codeErr").textContent=""; },7000); }
+function openPanel(stats){
   $("login").classList.add("hidden"); $("panel").classList.remove("hidden");
-  $("code").focus(); loadStats();
+  $("code").focus();
+  if(stats) showStats(stats); else loadStats();
+  if(HB) clearInterval(HB);
+  HB=setInterval(()=>{ if(!document.hidden) loadStats(); }, 60000);   // يتأكد كل دقيقة إن الجهاز بعده داخل
 }
-function logout(){ try{ sessionStorage.removeItem("staff"); }catch(e){} location.reload(); }
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden && !$("panel").classList.contains("hidden")) loadStats(); });
+async function logout(){
+  if(S.session){ try{ await api("game_staff_stats",{p_slug:S.slug,p_session:S.session,p_logout:true},1); }catch(e){} }
+  endLocal("");
+}
 
 async function check(){
   const code=$("code").value.trim().toUpperCase();
   if(!code) return;
   $("checkBtn").disabled=true; $("codeErr").textContent=""; $("res").className="res";
   try{
-    const r=await api("game_staff_check",{p_slug:S.slug,p_pin:S.pin,p_code:code});
-    if(r&&r.error==="bad_pin") return logout();
+    const r=await api("game_staff_check",Object.assign({p_slug:S.slug,p_code:code},auth()));
+    if(authFail(r)) return;
     if(!r||r.error){ $("codeErr").textContent="❌ الرمز غير موجود — تأكد منه"; return; }
     current=r.play; render(r.play, r.expired);
   }catch(e){ $("codeErr").textContent="ما كدرنا نتصل — حاول مرة ثانية"; }
@@ -64,8 +99,8 @@ async function redeem(){
   if(!current) return;
   $("redeemBtn").disabled=true;
   try{
-    const r=await api("game_staff_redeem",{p_slug:S.slug,p_pin:S.pin,p_code:current.code});
-    if(r&&r.error==="bad_pin") return logout();
+    const r=await api("game_staff_redeem",Object.assign({p_slug:S.slug,p_code:current.code},auth()));
+    if(authFail(r)) return;
     if(r&&r.play){ current=r.play; render(r.play, r.error==="expired"); }
     if(r&&r.ok){ $("resTitle").textContent="🎉 تم تسليم الهدية"; $("code").value=""; loadStats(); }
     else if(r&&r.error==="already") $("codeErr").textContent="هذا الكوبون انستخدم قبل";
@@ -74,9 +109,16 @@ async function redeem(){
 }
 async function loadStats(){
   try{
-    const r=await api("game_staff_stats",{p_slug:S.slug,p_pin:S.pin});
+    const r=await api("game_staff_stats",Object.assign({p_slug:S.slug},auth()));
+    if(authFail(r)) return;
     if(!r||r.error) return;
+    showStats(r);
+  }catch(e){}
+}
+function showStats(r){
+  {
     $("restName").firstChild.textContent=r.name; applySkin(r.skin);
+    $("devCount").textContent = r.max_sessions ? "💻 الأجهزة المتصلة: "+r.sessions+" من "+r.max_sessions : "";
     const t=r.days[0]||{plays:0,won:0,redeemed:0};
     $("sPlays").textContent=t.plays; $("sWon").textContent=t.won; $("sRedeemed").textContent=t.redeemed;
     $("sLeft").textContent=Math.max(0,r.daily_prize_limit-t.won);
@@ -85,7 +127,7 @@ async function loadStats(){
     $("prizesBox").classList.toggle("hidden",!pr.length);
     $("prizes").innerHTML=pr.map(x=>`<tr style="${x.today?"":"opacity:.45"}"><td>${esc(x.name)}${x.today?"":" <small>(مو اليوم)</small>"}</td><td>${x.won}</td><td>${x.redeemed}</td><td>${x.daily_limit==null?"—":x.daily_limit}</td></tr>`).join("");
     $("days").innerHTML=r.days.map(d=>`<tr><td>${dayName(d.date)}</td><td>${d.plays}</td><td>${d.passed}</td><td>${d.won}</td><td>${d.redeemed}</td></tr>`).join("");
-  }catch(e){}
+  }
 }
 
 
@@ -102,7 +144,7 @@ async function ownerOpen(){
   $("ownerBtn").disabled=true; $("ownerErr").textContent="";
   try{
     const r=await api("game_owner_get",{p_slug:S.slug,p_pin:pin});
-    if(!r||r.error){ $("ownerErr").textContent="رمز المالك غلط"; return; }
+    if(!r||r.error){ $("ownerErr").textContent="كلمة سر الإدارة غلط"; return; }
     OWNER_PIN=pin; $("ownerPin").value="";
     $("wr").value=Math.round(r.win_percent); $("lim").value=r.daily_prize_limit; $("strict").checked=r.strict_lock!==false; wrHint();
     $("interval").value=r.prize_interval_minutes??60; $("oneWin").checked=r.one_win_per_customer!==false;
@@ -205,4 +247,6 @@ $("code").addEventListener("input",()=>{ $("res").className="res"; $("codeErr").
 $("redeemBtn").onclick=redeem;
 $("refresh").onclick=loadStats;
 $("logout").onclick=logout;
-if(S.pin) openPanel();
+if(S.session||S.pin) openPanel();
+// زر إظهار/إخفاء كلمة السر
+document.querySelectorAll(".eye").forEach(b=>b.addEventListener("click",()=>{ const i=$(b.dataset.for); const show=i.type==="password"; i.type=show?"text":"password"; b.classList.toggle("on",show); i.focus(); }));

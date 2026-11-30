@@ -77,6 +77,14 @@
   .mrow .btn{width:auto;padding:10px 18px;font-size:.95rem}
   .mmsg{font-size:.85rem;font-weight:700}
   .small{font-size:.85rem;color:var(--muted);margin:0 0 10px;line-height:1.7}
+  .pw{position:relative}
+  .pw input{padding-left:52px}
+  .pw .eye{position:absolute;left:6px;top:6px;width:42px;height:40px;border:0;border-radius:10px;background:rgba(255,255,255,.08);color:var(--text);font-size:1.1rem;cursor:pointer}
+  .pw .eye.on{background:var(--accent);color:#3d0006}
+  .note{color:var(--warn);font-weight:700;margin:0 0 8px;line-height:1.7}
+  .note:empty{display:none}
+  #devCount{display:block;color:var(--accent);font-weight:700;font-size:.85rem;margin-top:2px}
+  #devCount:empty{display:none}
   input[type=range]{padding:0;border:0;background:none;accent-color:var(--accent);height:34px;margin:4px 0 6px}
   .btn.ghost{background:rgba(255,255,255,.08);color:var(--text)}
   .big{font-size:1.6rem;font-weight:900;color:var(--accent)}
@@ -95,8 +103,9 @@
         <label for="slug">معرّف المطعم</label>
         <input id="slug" autocomplete="off" autocapitalize="off" placeholder="مثلاً: demo" dir="ltr">
       </div>
-      <label for="pin">رمز الكاشير</label>
-      <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••">
+      <label for="pin">كلمة سر الكاشير</label>
+      <div class="pw"><input id="pin" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" placeholder="••••••••"><button type="button" class="eye" data-for="pin" aria-label="إظهار كلمة السر">👁</button></div>
+      <p class="note" id="loginNote"></p>
       <p class="err" id="loginErr"></p>
       <button class="btn" id="loginBtn">دخول</button>
     </div>
@@ -105,7 +114,7 @@
   <!-- لوحة الكاشير -->
   <section id="panel" class="hidden">
     <header>
-      <h1 id="restName">—<small>صفحة الكاشير</small></h1>
+      <h1 id="restName">—<small>صفحة الكاشير <span id="devCount"></span></small></h1>
       <button class="link" id="logout">خروج</button>
     </header>
 
@@ -152,8 +161,8 @@
     <div class="card" id="ownerCard">
       <b>⚙️ إعدادات صاحب المطعم</b>
       <div id="ownerLogin" style="margin-top:10px">
-        <p class="small">هذا القسم لصاحب المطعم فقط، ويحتاج رمز المالك (غير رمز الكاشير).</p>
-        <input id="ownerPin" type="password" inputmode="numeric" autocomplete="off" placeholder="رمز المالك">
+        <p class="small">هذا القسم لإدارة المطعم فقط، ويحتاج كلمة سر الإدارة (غير كلمة سر الكاشير).</p>
+        <div class="pw"><input id="ownerPin" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" placeholder="كلمة سر الإدارة"><button type="button" class="eye" data-for="ownerPin" aria-label="إظهار كلمة السر">👁</button></div>
         <p class="err" id="ownerErr"></p>
         <button class="btn ghost" id="ownerBtn">فتح الإعدادات</button>
       </div>
@@ -196,6 +205,6 @@
 
 <script src="config.js?v=4"></script>
 <script src="api.js?v=3"></script>
-<script src="staff.js?v=2"></script>
+<script src="staff.js?v=3"></script>
 </body>
 </html>
