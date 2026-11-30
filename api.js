@@ -20,27 +20,26 @@
     s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
     document.head.appendChild(s);
   }
-  // نافذة تظهر بس إذا Cloudflare طلب من الزبون يأشّر على المربع (نادراً)
+  // مكان مربع Cloudflare: دايماً موجود وظاهر بنص الشاشة (بس هو نفسه ما يبين إلا إذا احتاج ضغطة)
+  // والخلفية + الرسالة تطلع بس لما المربع يحتاج ضغطة من الزبون (نادراً)
   let tsUi = null;
   function tsOverlay(){
     if (tsUi) return tsUi;
     const wrap = document.createElement("div");
     wrap.id = "tsOverlay";
-    wrap.style.cssText = "position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:20px";
-    const card = document.createElement("div");
-    card.style.cssText = "background:#fff;color:#222;border-radius:18px;padding:18px 16px;max-width:340px;width:100%;text-align:center;font:600 15px/1.7 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)";
-    const msg = document.createElement("p");
-    msg.style.cssText = "margin:0 0 12px";
+    wrap.style.cssText = "position:fixed;inset:0;z-index:200;display:none;background:rgba(0,0,0,.6)";
+    const msg = document.createElement("div");
+    msg.style.cssText = "position:fixed;left:50%;top:50%;transform:translate(-50%,-140px);width:min(340px,90vw);background:#fff;color:#222;border-radius:16px;padding:14px 16px 52px;text-align:center;font:700 15px/1.7 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)";
     msg.textContent = "تأكيد سريع إنك مو روبوت — اضغط على المربع 👇";
+    wrap.appendChild(msg);
     const box = document.createElement("div");
     box.id = "tsBoxInner";
-    box.style.cssText = "display:flex;justify-content:center;min-height:65px";
-    card.appendChild(msg); card.appendChild(box); wrap.appendChild(card);
-    document.body.appendChild(wrap);
+    box.style.cssText = "position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:201";
+    document.body.appendChild(wrap); document.body.appendChild(box);
     tsUi = { wrap, box };
     return tsUi;
   }
-  const tsShow = on => { const u = tsOverlay(); u.wrap.style.display = on ? "flex" : "none"; };
+  const tsShow = on => { const u = tsOverlay(); u.wrap.style.display = on ? "block" : "none"; };
   function tsFresh(){
     return new Promise(async (resolve, reject) => {
       tsLoad();
@@ -48,13 +47,16 @@
       if (!window.turnstile) return reject(new Error("bot_check_unavailable"));
       const box = tsOverlay().box;
       if (tsWidget !== null) { try { window.turnstile.remove(tsWidget); } catch (e) {} tsWidget = null; }
-      const t = setTimeout(() => reject(new Error("bot_check_timeout")), 90000);
+      let watch = null;
+      const done = () => { clearTimeout(t); clearInterval(watch); tsShow(false); };
+      const t = setTimeout(() => { done(); reject(new Error("bot_check_timeout")); }, 90000);
+      watch = setInterval(() => { if (box.offsetHeight > 30) tsShow(true); }, 400);   // إذا المربع ظهر وطلب ضغطة
       tsWidget = window.turnstile.render(box, {
         sitekey: SITEKEY, appearance: "interaction-only", language: "ar",
-        callback: tok => { clearTimeout(t); tsShow(false); resolve(tok); },
-        "error-callback": () => { clearTimeout(t); tsShow(false); reject(new Error("bot_check_failed")); },
+        callback: tok => { done(); resolve(tok); },
+        "error-callback": () => { done(); reject(new Error("bot_check_failed")); },
         "before-interactive-callback": () => tsShow(true),
-        "after-interactive-callback": () => tsShow(false),
+        "after-interactive-callback": () => {},
       });
     });
   }
