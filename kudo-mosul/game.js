@@ -49,22 +49,33 @@ const AUD=(()=>{
     xmas:{bpm:160, lead:"square",
       mel:[65,0,69,72,0,72,74,72, 70,0,69,0,67,0,65,0, 65,0,69,72,0,77,76,74, 72,0,70,0,69,67,65,0],
       bas:[41,0,41,0,48,0,48,0, 46,0,46,0,43,0,43,0, 41,0,41,0,45,0,45,0, 46,0,48,0,41,0,0,0]},
+    // موسيقى الواجهة (من الدخول لحد ما تبدي اللعبة): أهدأ وأخف
+    lobby:{bpm:112, lead:"triangle", soft:true,
+      mel:[72,0,76,79,0,76,72,0, 69,0,72,76,0,72,69,0, 65,0,69,72,0,77,76,74, 72,0,71,0,67,0,0,0],
+      bas:[48,0,55,0,48,0,55,0, 45,0,52,0,45,0,52,0, 41,0,48,0,41,0,48,0, 43,0,50,0,43,0,47,0]},
     delivery:{bpm:150, lead:"sawtooth",
       mel:[64,0,0,67,0,0,69,0, 71,0,69,0,67,0,64,0, 64,0,0,67,0,0,71,0, 72,71,69,0,67,0,0,0],
       bas:[40,40,52,40,40,52,40,52, 43,43,55,43,43,55,43,55, 45,45,57,45,45,57,45,57, 47,47,59,47,45,45,57,45]}
   };
   function playMusic(key){
     stopMusic(); if(!ac) return; const S=SONGS[key]||SONGS.catch, step=60/S.bpm/2;
-    music={S,step,i:0,next:ac.currentTime+.05};
+    music={S,step,i:0,next:ac.currentTime+.05,key};
     timer=setInterval(()=>{
       if(!music) return;
       while(music.next<ac.currentTime+.15){
         const i=music.i%32, t=music.next, m=S.mel[i], bs=S.bas[i];
-        if(m) tone(hz(m),t,step*.9,S.lead,S.lead==="sawtooth"?.045:.06);
-        if(bs) tone(hz(bs),t,step*.95,"triangle",.14);
-        if(i%4===0) kick(t);
-        if(i%8===4) noise(t,.12,.09,1800);
-        if(i%2===1) noise(t,.04,.035,7000);
+        if(S.soft){
+          if(m){ tone(hz(m),t,step*1.6,"triangle",.09); tone(hz(m+12),t,step*.5,"square",.012); }
+          if(bs) tone(hz(bs),t,step*1.8,"triangle",.1);
+          if(i%8===0) kick(t);
+          if(i%4===2) noise(t,.03,.02,8000);
+        } else {
+          if(m) tone(hz(m),t,step*.9,S.lead,S.lead==="sawtooth"?.045:.06);
+          if(bs) tone(hz(bs),t,step*.95,"triangle",.14);
+          if(i%4===0) kick(t);
+          if(i%8===4) noise(t,.12,.09,1800);
+          if(i%2===1) noise(t,.04,.035,7000);
+        }
         music.i++; music.next+=step;
       }
     },25);
@@ -88,7 +99,7 @@ const AUD=(()=>{
       case "lose": [76,72,69,65].forEach((m,i)=>tone(hz(m),t+i*.16,.22,"triangle",.16)); break;
     }
   }
-  return { init, playMusic, stopMusic, sfx, get ready(){ return !!ac; } };
+  return { init, playMusic, stopMusic, sfx, get ready(){ return !!ac; }, get song(){ return music ? music.key : null; } };
 })();
 let soundOn = (()=>{ try{ return localStorage.getItem("kk_sound")!=="off"; }catch(e){ return true; } })();
 let CUR_GAME="catch";
@@ -96,11 +107,26 @@ function sndInit(){ AUD.init(); }
 function sfx(n){ if(soundOn) try{ AUD.sfx(n); }catch(e){} }
 function sndPlay(k){ if(!soundOn) return; try{ if(k==="music") AUD.playMusic(CUR_GAME); else AUD.sfx(k); }catch(e){} }
 function sndStop(k){ try{ if(k==="music") AUD.stopMusic(); }catch(e){} }
+// موسيقى الواجهة: تشتغل بصفحة الدخول واختيار اللعبة، وتوكف لما تنفتح لعبة (اللعبة تشغّل موسيقتها)
+const LOBBY_SCREENS=["landing","home"];
+function curScreen(){ const s=document.querySelector(".screen.active"); return s ? s.id : ""; }
+function lobbySync(){
+  try{
+    const inLobby=LOBBY_SCREENS.includes(curScreen()) && !document.hidden;
+    if(inLobby && soundOn && AUD.ready){ if(AUD.song!=="lobby") AUD.playMusic("lobby"); }
+    else if(AUD.song==="lobby") AUD.stopMusic();
+  }catch(e){}
+}
+// المتصفحات ما تسمح بالصوت إلا بعد أول لمسة — فأول لمسة بأي مكان تشغّل الموسيقى
+function firstTouch(){ sndInit(); lobbySync(); }
+["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev, firstTouch, {passive:true}));
+document.addEventListener("visibilitychange", lobbySync);
 function setSound(on){
   soundOn=on; try{ localStorage.setItem("kk_sound",on?"on":"off"); }catch(e){}
   const b=document.getElementById("soundBtn"); if(b){ b.textContent=on?"🔊":"🔇"; b.setAttribute("aria-label",on?"كتم الصوت":"تشغيل الصوت"); }
   if(!on){ sndStop("music"); }
   else { try{ if(gameRunning()) sndPlay("music"); }catch(e){} }
+  lobbySync();
 }
 let todayPlay = null;  // لعبة اليوم لهذا الجهاز
 let curPlay = null;    // اللعبة الجارية
@@ -163,6 +189,7 @@ function toast(msg){
 function show(id){
   document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   $(id).classList.add("active"); window.scrollTo(0,0);
+  lobbySync();
 }
 function showLoading(msg, retryFn){
   $("loadMsg").textContent = msg || "لحظة...";
