@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="assets/logo.png">
+<meta name="theme-color" content="#B0001A">
+<title>إدارة KUDO KUDO — أفرع الموصل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#14110f;--card:#221c18;--line:rgba(255,255,255,.09);--text:#fff7ec;--muted:#b9a897;--accent:#F2A541;--ok:#3fbf7f;--bad:#ff5a4f;--warn:#f5c04a}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+  button,input{font-family:inherit}
+  .wrap{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  header h1{font-size:1.25rem;margin:0}
+  header small{color:var(--muted);display:block;font-weight:400}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+  label{display:block;font-size:.9rem;color:var(--muted);margin:0 0 6px}
+  input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#16120f;color:var(--text);font-size:1.05rem;margin-bottom:12px;outline:none}
+  input:focus{border-color:var(--accent)}
+  #code{font-size:1.6rem;font-weight:900;letter-spacing:3px;text-align:center;direction:ltr;text-transform:uppercase;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .btn{width:100%;border:0;border-radius:12px;padding:13px;font-size:1.05rem;font-weight:900;background:var(--accent);color:#1a1410;cursor:pointer}
+  .btn:disabled{opacity:.5}
+  .btn.ok{background:var(--ok);color:#06210f}
+  .link{background:none;border:0;color:var(--muted);cursor:pointer;font-size:.9rem;text-decoration:underline}
+  .err{color:var(--bad);font-weight:700;min-height:1.4em;margin:0 0 8px}
+  .res{border-radius:16px;padding:16px;margin-top:14px;display:none}
+  .res.show{display:block}
+  .res.valid{background:rgba(63,191,127,.12);border:1px solid rgba(63,191,127,.45)}
+  .res.used{background:rgba(255,90,79,.1);border:1px solid rgba(255,90,79,.45)}
+  .res.expired{background:rgba(245,192,74,.1);border:1px solid rgba(245,192,74,.45)}
+  .res h2{margin:0 0 6px;font-size:1.3rem}
+  .res .prize{font-size:1.7rem;font-weight:900;color:var(--accent);margin:4px 0 10px}
+  .res dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 12px;font-size:.95rem}
+  .res dt{color:var(--muted)}
+  .res dd{margin:0;font-weight:700}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+  .stat{background:#16120f;border-radius:12px;padding:10px 4px}
+  .stat b{display:block;font-size:1.5rem}
+  .stat span{font-size:.78rem;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:12px}
+  th,td{padding:7px 4px;text-align:center;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:700}
+  .row{display:flex;justify-content:space-between;align-items:center}
+  .foot{text-align:center;color:var(--muted);font-size:.78rem;margin-top:24px}
+  .hidden{display:none}
+  /* ---- KUDO KUDO ---- */
+  :root{--bg:#2a0006;--card:#4a0610;--line:rgba(255,199,44,.22);--text:#fff;--muted:#ffcfc6;--accent:#FFC72C}
+  body{background:linear-gradient(180deg,#B0001A 0%,#6b0010 40%,#2a0006 100%);background-attachment:fixed}
+  header h1{font-family:'Lalezar','Cairo',sans-serif;font-weight:400;font-size:1.6rem}
+  .kbrand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .kbrand img{width:54px;height:54px;border-radius:14px;background:#fff;padding:4px}
+  .kbrand b{font-family:'Lalezar','Cairo',sans-serif;font-weight:400;font-size:1.5rem;direction:ltr}
+  .btn{background:linear-gradient(180deg,#FFD84D,#FFB000);color:#3d0006}
+  input{background:#2a0006}
+
+  .meal{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#16120f}
+  .meal.off{opacity:.55}
+  .meal .top{display:flex;gap:10px;align-items:center}
+  .meal .top input[type=text],.meal .top input[type=number]{margin:0;flex:1;font-weight:700}
+  .sw{display:flex;align-items:center;gap:6px;color:var(--text);font-size:.9rem;white-space:nowrap;margin:0;cursor:pointer}
+  .sw input{width:22px;height:22px;margin:0;accent-color:var(--ok)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .two label{margin:0 0 4px}
+  .two input{margin:0}
+  .days{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}
+  .day{flex:1;min-width:42px;padding:7px 0;border-radius:9px;border:1px solid var(--line);background:none;color:var(--muted);font-family:inherit;font-size:.8rem;cursor:pointer}
+  .day.on{background:var(--accent);color:#1a1410;border-color:var(--accent);font-weight:700}
+  .mrow{display:flex;gap:10px;align-items:center}
+  .mrow .btn{width:auto;padding:10px 18px;font-size:.95rem}
+  .mmsg{font-size:.85rem;font-weight:700}
+  .small{font-size:.85rem;color:var(--muted);margin:0 0 10px;line-height:1.7}
+  .pw{position:relative}
+  .pw input{padding-left:52px}
+  .pw .eye{position:absolute;left:6px;top:6px;width:42px;height:40px;border:0;border-radius:10px;background:rgba(255,255,255,.08);color:var(--text);font-size:1.1rem;cursor:pointer}
+  .pw .eye.on{background:var(--accent);color:#3d0006}
+  .note{color:var(--warn);font-weight:700;margin:0 0 8px;line-height:1.7}
+  .note:empty{display:none}
+  #devCount{display:block;color:var(--accent);font-weight:700;font-size:.85rem;margin-top:2px}
+  #devCount:empty{display:none}
+  input[type=range]{padding:0;border:0;background:none;accent-color:var(--accent);height:34px;margin:4px 0 6px}
+  .btn.ghost{background:rgba(255,255,255,.08);color:var(--text)}
+  .big{font-size:1.6rem;font-weight:900;color:var(--accent)}
+  .okmsg{color:var(--ok);font-weight:700;min-height:1.4em;margin:0 0 8px}
+  .branches{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+  .branches button{padding:12px 6px;border-radius:12px;border:1px solid var(--line);background:#2a0006;color:var(--text);font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer}
+  .branches button.on{background:var(--accent);color:#3d0006;border-color:var(--accent)}
+  #branchTitle{font-size:1.5rem}
+
+  /* ---- الإدارة ---- */
+  .wrap{max-width:720px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 14px;position:sticky;top:0;z-index:5;padding:6px 0;background:linear-gradient(180deg,#8a0014 70%,transparent)}
+  .tabs button,.seg button{padding:11px 4px;border-radius:12px;border:1px solid var(--line);background:rgba(42,0,6,.85);color:var(--text);font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+  .tabs button.on,.seg button.on{background:var(--accent);color:#3d0006;border-color:var(--accent)}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
+  .stats5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+  @media(max-width:480px){.stats5{grid-template-columns:repeat(3,1fr)}}
+  .stat{background:#2a0006}
+  .bar{display:grid;grid-template-columns:90px 1fr 44px;gap:8px;align-items:center;margin:8px 0}
+  .bar .nm{font-weight:700}
+  .bar .tr{height:16px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}
+  .bar .fl{height:100%;background:linear-gradient(90deg,#FFB000,#FFD84D);border-radius:999px;min-width:2px}
+  .bar .n{font-weight:900;text-align:left}
+  .crown{color:var(--accent);font-size:.8rem;margin-right:4px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
+  .chips button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font-family:inherit;font-weight:700;cursor:pointer}
+  .chips button.on{background:var(--accent);color:#3d0006;border-color:var(--accent)}
+  .top li{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+  .top ol{list-style:none;margin:0;padding:0}
+  .top .rk{font-size:1.15rem;text-align:center;font-weight:900}
+  .top .who b{font-family:ui-monospace,Menlo,monospace;letter-spacing:1px}
+  .top .who small{display:block;color:var(--muted)}
+  .top .sc{font-size:1.3rem;font-weight:900;color:var(--accent)}
+  .empty{color:var(--muted);text-align:center;padding:14px 0;margin:0}
+  .gcard{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px;background:#2a0006}
+  .gcard h3{margin:0 0 10px;font-size:1.1rem}
+  .num{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;align-items:center;margin:0 0 12px}
+  .num button{height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--text);font-size:1.4rem;font-weight:900;cursor:pointer}
+  .num input{margin:0;text-align:center;font-size:1.4rem;font-weight:900}
+  .sec h2{font-size:1.05rem;margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kbrand"><img src="assets/logo.png" alt="KUDO KUDO"><div><b>KUDO KUDO</b><div style="color:var(--muted);font-size:.85rem">أفرع الموصل — الإدارة</div></div></div>
+
+  <section id="login">
+    <header><h1>🔐 الإدارة<small>الإحصائيات والإعدادات</small></h1></header>
+    <div class="card">
+      <label for="pin">كلمة سر الإدارة</label>
+      <div class="pw"><input id="pin" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" placeholder="••••••••"><button type="button" class="eye" data-for="pin" aria-label="إظهار كلمة السر">👁</button></div>
+      <p class="err" id="loginErr"></p>
+      <button class="btn" id="loginBtn">دخول</button>
+    </div>
+  </section>
+
+  <section id="panel" class="hidden">
+    <header>
+      <h1>⚙️ إدارة KUDO KUDO<small id="subTitle">أفرع الموصل</small></h1>
+      <button class="link" id="logout">خروج</button>
+    </header>
+    <nav class="tabs">
+      <button type="button" data-tab="perf" class="on">📊 الأداء</button>
+      <button type="button" data-tab="diff">🎮 الصعوبة</button>
+      <button type="button" data-tab="set">⚙️ الإعدادات</button>
+    </nav>
+
+    <!-- الأداء -->
+    <div id="tab-perf">
+      <div class="seg" id="period">
+        <button type="button" data-p="day" class="on">اليوم</button>
+        <button type="button" data-p="week">آخر 7 أيام</button>
+        <button type="button" data-p="month">آخر 30 يوم</button>
+      </div>
+      <div class="card">
+        <div class="row"><b id="rangeTxt">📊 اليوم</b><button class="link" id="refresh">تحديث</button></div>
+        <div class="stats5" style="margin-top:10px">
+          <div class="stat"><b id="tPlays">0</b><span>مرات لعب</span></div>
+          <div class="stat"><b id="tPlayers">0</b><span>لاعبين</span></div>
+          <div class="stat"><b id="tPassed">0</b><span>نجحوا</span></div>
+          <div class="stat"><b id="tWon">0</b><span>ربحوا هدية</span></div>
+          <div class="stat"><b id="tRedeemed">0</b><span>استلموا</span></div>
+        </div>
+      </div>
+      <div class="card sec">
+        <h2>📍 الأفرع — الهدايا المستلمة بكل فرع</h2>
+        <div id="branches"></div>
+        <p class="small" id="unassigned" style="margin:8px 0 0"></p>
+      </div>
+      <div class="card sec top">
+        <h2>🏆 أفضل اللاعبين</h2>
+        <div class="chips" id="topGames"></div>
+        <ol id="topList"></ol>
+        <p class="small" style="margin:8px 0 0">اللاعبين بدون أسماء — كل جهاز إله رمز ثابت (مثل #A3F9) حتى تميّز نفس اللاعب.</p>
+      </div>
+      <div class="card sec">
+        <h2>🎮 الألعاب</h2>
+        <table><thead><tr><th>اللعبة</th><th>لعبوا</th><th>نجحوا</th><th>ربحوا</th><th>أعلى</th><th>المعدل</th></tr></thead><tbody id="games"></tbody></table>
+      </div>
+      <div class="card sec">
+        <h2>🎁 الجوائز</h2>
+        <table><thead><tr><th>الجائزة</th><th>ربحوها</th><th>استلموها</th></tr></thead><tbody id="prizes"></tbody></table>
+      </div>
+      <div class="card sec" id="daysCard">
+        <h2>📅 حسب اليوم</h2>
+        <table><thead><tr><th>اليوم</th><th>لعبوا</th><th>ربحوا</th><th>استلموا</th></tr></thead><tbody id="days"></tbody></table>
+      </div>
+    </div>
+
+    <!-- الصعوبة -->
+    <div id="tab-diff" class="hidden">
+      <div class="card">
+        <p class="small"><b>الهدف</b> = كم قطعة لازم يجمع اللاعب حتى ينجح (كل لعبة 45 ثانية).<br><b>السرعة</b> = سرعة نزول الأكل والعوائق. الهدف الأعلى أو السرعة الأعلى = أصعب.</p>
+        <div id="diffBox"></div>
+        <p class="err" id="diffErr"></p>
+        <p class="okmsg" id="diffOk"></p>
+        <button class="btn" id="saveDiff">حفظ الصعوبة</button>
+      </div>
+    </div>
+
+    <!-- الإعدادات -->
+    <div id="tab-set" class="hidden">
+      <div class="card">
+        <div id="wrBlock">
+        <label for="wr">نسبة الفوز</label>
+        <div class="big" id="wrVal">15%</div>
+        <input type="range" id="wr" min="0" max="100" step="1" dir="ltr">
+        <p class="small" id="wrHint"></p>
+        </div>
+        <label for="lim">أقصى عدد هدايا باليوم</label>
+        <input id="lim" type="number" inputmode="numeric" min="0" max="10000">
+        <label for="interval">أقل مدة بين جائزة وجائزة (بالدقائق)</label>
+        <input id="interval" type="number" inputmode="numeric" min="0" max="1440">
+        <p class="small" style="margin-top:-6px">60 = جائزة وحدة كل ساعة كحد أقصى · 0 = بدون انتظار</p>
+        <label style="display:flex;gap:10px;align-items:flex-start;color:var(--text);margin:2px 0 12px;cursor:pointer">
+          <input type="checkbox" id="oneWin" style="width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:var(--accent)">
+          <span><b>كل زبون يربح مرة وحدة بس</b><br><span class="small" style="display:block;margin:2px 0 0">يكدر يلعب أكثر من مرة، بس إذا ربح قبل ما يربح مرة ثانية.</span></span>
+        </label>
+        <label style="display:flex;gap:10px;align-items:flex-start;color:var(--text);margin:2px 0 12px;cursor:pointer">
+          <input type="checkbox" id="strict" style="width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:var(--accent)">
+          <span><b>قفل صارم</b><br><span class="small" style="display:block;margin:2px 0 0">يمنع نفس التلفون يلعب مرة ثانية خلال 24 ساعة حتى لو بدّل المتصفح أو فتح خفي. نادراً ممكن يمنع زبون ثاني عنده نفس نوع التلفون ومتصل بنفس الواي فاي.</span></span>
+        </label>
+        <p class="err" id="ownerErr2"></p>
+        <p class="okmsg" id="ownerOk"></p>
+        <button class="btn" id="saveOwner">حفظ الإعدادات</button>
+      </div>
+      <div class="card">
+        <b>🎁 الجوائز (وجبات وخصومات)</b>
+        <p class="small" style="margin-top:6px">كل وجبة إلها نسبة فوز: <b>1%</b> يعني من كل 100 زبون ينجح باللعبة، تقريباً واحد يربحها. الحد اليومي: فارغ = بدون حد خاص. الجائزة تكدر تكون وجبة أو خصم بنسبة تحددها، وتكدر تحدد أي جائزة بأي لعبة تطلع.</p>
+        <div id="meals"></div>
+        <button class="btn ghost" id="addMeal">+ إضافة جائزة</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">مقدّم من <b id="company"></b></div>
+</div>
+
+<script src="config.js?v=5"></script>
+<script src="api.js?v=5"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>

@@ -103,6 +103,8 @@ const AUD=(()=>{
 })();
 let soundOn = (()=>{ try{ return localStorage.getItem("kk_sound")!=="off"; }catch(e){ return true; } })();
 let CUR_GAME="catch";
+// مستوى السرعة اللي تحدده الإدارة: 1 سهل · 2 متوسط · 3 صعب
+const LV=k=>({1:.85,2:1,3:1.15})[(REST&&REST[k]&&REST[k].level)||2]||1;
 function sndInit(){ AUD.init(); }
 function sfx(n){ if(soundOn) try{ AUD.sfx(n); }catch(e){} }
 function sndPlay(k){ if(!soundOn) return; try{ if(k==="music") AUD.playMusic(CUR_GAME); else AUD.sfx(k); }catch(e){} }
@@ -368,7 +370,7 @@ function spawn(p){
   const bad=Math.random()<0.17+0.12*p, r=Math.random();
   const kind = bad ? "bomb" : r<.45 ? "crispy" : r<.75 ? "tender" : "wrap";
   cg.items.push({ kind, img: CRISPY[Math.floor(Math.random()*CRISPY.length)], flip: Math.random()<.5,
-    x: 26+Math.random()*(cg.W-52), y:-34, v:(245+320*p)*(0.85+Math.random()*0.35),
+    x: 26+Math.random()*(cg.W-52), y:-34, v:(245+320*p)*LV("catch")*(0.85+Math.random()*0.35),
     r:Math.random()*Math.PI, vr:(Math.random()-.5)*3 });
 }
 function catchLoop(t){
@@ -376,7 +378,7 @@ function catchLoop(t){
   const dt=Math.min(0.05,(t-cg.last)/1000); cg.last=t;
   const el=(t-cg.started)/1000, C=cg.C, left=C.seconds-el, p=Math.min(1,el/C.seconds);
   cg.acc+=dt*1000;
-  if(cg.acc>=470-230*p){ cg.acc=0; spawn(p); }
+  if(cg.acc>=(470-230*p)/LV("catch")){ cg.acc=0; spawn(p); }
   const B=bucketGeom();
   cg.items=cg.items.filter(it=>{
     const prevY=it.y; it.y+=it.v*dt; it.r+=it.vr*dt;
@@ -520,7 +522,7 @@ function dHud(left){
   $("dDist").textContent="📍 "+(REST?REST.name:"")+" — باقي "+km.toFixed(1)+" كم";
 }
 function laneX(l){ return dg.roadL+dg.laneW*(l+.5); }
-function delSpeed(p){ return 265+245*p; }
+function delSpeed(p){ return (265+245*p)*LV("delivery"); }
 function delSpawnRow(p){
   // نضمن دايماً أكو مسار مفتوح يوصله اللاعب من المسار المفتوح بالصف اللي قبله
   const prev=dg.lastFree||[0,1,2];
@@ -679,7 +681,7 @@ const XG=2300, XJUMP=-800, XCUT=-330;
 const GIFT_COLORS=["#e63946","#2a9d8f","#f4c430","#9b5de5","#ff7f11"];
 function xmasCfg(){ const d=(REST&&REST.xmas)||{}; return { seconds:d.seconds||45, target:d.target||35 }; }
 function stopXmas(){ if(xg){ xg.done=true; cancelAnimationFrame(xg.raf); clearTimeout(xg.cd); } }
-function xSpeed(p){ return 245+125*p; }
+function xSpeed(p){ return (245+125*p)*LV("xmas"); }
 function startXmas(){
   stopAll();
   const C=xmasCfg(), wrap=$("xmasWrap"), cv=$("xmasCv");
