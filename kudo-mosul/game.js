@@ -1,5 +1,5 @@
 /* =========================================================
-   KUDO KUDO — فرع الموصل · ألعاب
+   KUDO KUDO — أفرع الموصل · ألعاب
    By Open End Technology
    ========================================================= */
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.innerHTML = ""; } }
@@ -301,7 +301,8 @@ $("boxes").querySelectorAll(".gbox").forEach(b=>b.addEventListener("click",()=>{
    لعبة: اصطاد الأكل
    ========================================================= */
 /* صور اللعبة: كودو بالسطل + قطع كرسبي حقيقية + خلفية الشعار */
-const CATCHER = IMG("assets/catcher.png"), CATCH_BG = IMG("assets/catch-bg.png");
+const CATCHER = IMG("assets/catcher.png");
+const CATCH_SKY=["#d9efff","#f6fbff"], CATCH_GROUND=["#e9d3b0","#d9bd92"];   // سماء زرقاء فاتحة + أرضية رملية
 const CRISPY = [IMG("assets/crispy1.png"), IMG("assets/crispy2.png")];
 const BUCKET = { cx:.835, rim:.115, half:.14 };   // مكان السطل داخل صورة كودو (نِسب)
 let cg=null;
@@ -400,15 +401,20 @@ function drawWrap(ctx){
 function drawCatch(){
   const {ctx,W,H}=cg; ctx.save(); ctx.clearRect(0,0,W,H);
   if(cg.shake>0) ctx.translate((Math.random()-.5)*10,(Math.random()-.5)*6);
-  // الخلفية: شعار KUDO KUDO
-  const bgG=ctx.createLinearGradient(0,0,0,H); bgG.addColorStop(0,"#c8161e"); bgG.addColorStop(.6,"#b31219"); bgG.addColorStop(1,"#7d0a10");
-  ctx.fillStyle=bgG; ctx.fillRect(-10,-10,W+20,H+20);
-  if(CATCH_BG.complete && CATCH_BG.naturalWidth){
-    const bw=W*1.02, bh=bw*CATCH_BG.naturalHeight/CATCH_BG.naturalWidth;
-    ctx.drawImage(CATCH_BG,(W-bw)/2,0,bw,bh);
-    const fade=ctx.createLinearGradient(0,bh*.72,0,bh+2); fade.addColorStop(0,"rgba(200,22,30,0)"); fade.addColorStop(1,"rgba(200,22,30,1)");
-    ctx.fillStyle=fade; ctx.fillRect(0,bh*.72,W,bh*.3);
+  // الخلفية: ألوان هادئة مريحة للعين (بدون الشعار والأحمر الغامق)
+  if(!cg.bgCache || cg.bgCache.w!==W || cg.bgCache.h!==H){
+    const c=document.createElement("canvas"); c.width=Math.max(1,Math.round(W)); c.height=Math.max(1,Math.round(H));
+    const x=c.getContext("2d");
+    const sky=x.createLinearGradient(0,0,0,H); sky.addColorStop(0,CATCH_SKY[0]); sky.addColorStop(1,CATCH_SKY[1]);
+    x.fillStyle=sky; x.fillRect(0,0,W,H);
+    // دوائر ناعمة خفيفة جداً
+    x.fillStyle="rgba(255,255,255,.35)";
+    [[.18,.16,46],[.82,.26,60],[.5,.07,32],[.12,.52,38],[.9,.6,44]].forEach(([fx,fy,r])=>{ x.beginPath(); x.arc(fx*W,fy*H,r,0,Math.PI*2); x.fill(); });
+    // أرضية بسيطة يوكف عليها كودو
+    const gy=H-18; x.fillStyle=CATCH_GROUND[0]; x.fillRect(0,gy,W,18); x.fillStyle=CATCH_GROUND[1]; x.fillRect(0,gy,W,3);
+    cg.bgCache={w:W,h:H,c};
   }
+  ctx.drawImage(cg.bgCache.c,0,0,W,H);
   // الأكل النازل
   cg.items.forEach(it=>{
     ctx.save(); ctx.translate(it.x,it.y); ctx.rotate(it.r);

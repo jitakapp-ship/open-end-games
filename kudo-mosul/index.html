@@ -11,7 +11,7 @@
 <title>ألعاب KUDO KUDO — الموصل</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
     --red:#E4002B; --red2:#B0001A; --deep:#3D0006; --yellow:#FFC72C; --orange:#FF8A00; --cream:#FFF6E5;
@@ -51,15 +51,18 @@
   .mascot{width:min(82vw,330px);margin-top:4px;filter:drop-shadow(0 16px 20px rgba(0,0,0,.35));animation:float 3s ease-in-out infinite}
   @keyframes float{50%{transform:translateY(-8px)}}
   .tag{display:inline-block;margin-top:-6px;background:var(--yellow);color:var(--deep);font-family:var(--display);font-size:1.25rem;padding:2px 18px 0;border-radius:999px;transform:rotate(-3deg);box-shadow:0 4px 0 #C47A00}
-  .brand{font-family:var(--display);font-size:3.3rem;line-height:1.05;margin:8px 0 0;letter-spacing:1px;direction:ltr;
+  .brand{font-family:'Cairo',system-ui,sans-serif;font-weight:900;font-size:3.1rem;line-height:1.1;margin:8px 0 0;letter-spacing:.5px;direction:ltr;
     text-shadow:0 4px 0 var(--red2),0 8px 18px rgba(0,0,0,.35)}
-  .slogan{font-family:var(--display);font-size:1.5rem;color:var(--yellow);margin:2px 0 0}
+  .slogan{font-family:'Cairo',system-ui,sans-serif;font-weight:800;font-size:1.45rem;color:var(--yellow);margin:2px 0 0}
+  .branches{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+  .branches li{font-weight:700;font-size:.85rem;color:#fff;background:rgba(61,0,6,.35);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:2px 12px}
   .land-cta{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px}
   .play-now{font-size:1.9rem;padding:14px 56px;border-radius:22px;animation:pulse 1.6s ease-in-out infinite}
   @keyframes pulse{50%{filter:brightness(1.08)}}
   .land-note{font-weight:700;color:var(--muted);margin:0}
   .by{position:relative;z-index:1;direction:ltr;font-size:.95rem;color:rgba(255,255,255,.8);letter-spacing:.5px;padding-top:12px}
   .by b{color:#fff}
+  .by b a,.by .company-link{color:var(--yellow)}
 
   /* ---------- Home ---------- */
   #home{padding-top:66px}
@@ -186,7 +189,8 @@
     <span class="tag">ألعاب</span>
     <h1 class="brand">KUDO KUDO</h1>
     <p class="slogan">عملاق القرمشة 🍗</p>
-    <p class="land-note" style="margin-top:2px">📍 فرع الموصل</p>
+    <p class="land-note" style="margin-top:4px">📍 أفرع الموصل</p>
+    <ul class="branches"><li>الزهور</li><li>الضباط</li><li>الشرطة</li><li>دجلة ستي</li></ul>
   </div>
   <div class="land-cta">
     <button class="y-btn play-now" id="playNow">العب الآن ▶</button>
@@ -199,7 +203,7 @@
 <section class="screen" id="home">
   <div class="home-head">
     <div class="lg"><img src="assets/logo.png" alt="KUDO KUDO"></div>
-    <div><h1>KUDO KUDO</h1><p>فرع الموصل — العب واربح</p></div>
+    <div><h1>KUDO KUDO</h1><p>أفرع الموصل — العب واربح</p></div>
     <img class="peek" src="assets/mascot.png" alt="" aria-hidden="true">
   </div>
   <h2 class="pick">اختار لعبتك 👇</h2>
@@ -297,7 +301,7 @@
       <div class="meta">
         <div>وقت الربح: <b id="rTime"></b></div>
         <div>الوقت الآن: <span class="live" id="liveClock"></span></div>
-        <div>صالح اليوم فقط — فرع الموصل</div>
+        <div>صالح اليوم فقط — أفرع الموصل</div>
       </div>
       <div class="note" id="rNote">📱 أظهر هذه الشاشة للكاشير قبل الدفع</div>
     </div>
@@ -308,7 +312,7 @@
 
 <script src="config.js?v=5"></script>
 <script src="api.js?v=5"></script>
-<script src="game.js?v=10"></script>
+<script src="game.js?v=11"></script>
 <div id="tsBox" style="position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60"></div>
 </body>
 </html>
