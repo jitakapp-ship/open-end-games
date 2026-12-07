@@ -159,6 +159,13 @@
   .cf{position:fixed;top:-14px;width:9px;height:15px;z-index:99;pointer-events:none;border-radius:2px;animation:fall linear forwards}
   @keyframes fall{to{transform:translateY(108vh) rotate(760deg)}}
   .company-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
+  .loc{display:inline-flex;align-items:center;gap:6px;margin:6px 0 0;font-weight:800;color:#fff;font-size:1rem}
+  .loc .pin-ic{width:22px;height:22px;padding:3px;border-radius:50%;background:var(--yellow);fill:#B0001A;box-shadow:0 2px 0 #C47A00}
+  .ig{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:8px 16px;border-radius:999px;background:rgba(61,0,6,.4);border:1px solid rgba(255,199,44,.45);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem}
+  .ig:active{transform:scale(.97)}
+  .ig .cam-ic{width:20px;height:20px;color:var(--yellow)}
+  .ig b{color:var(--yellow);font-weight:800}
+  .foot .ig{margin:6px 0 4px}
 </style>
 </head>
 <body>
@@ -189,12 +196,13 @@
     <span class="tag">ألعاب</span>
     <h1 class="brand">KUDO KUDO</h1>
     <p class="slogan">عملاق القرمشة 🍗</p>
-    <p class="land-note" style="margin-top:4px">📍 أفرع الموصل</p>
+    <p class="loc"><svg class="pin-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a7.3 7.3 0 0 0-7.3 7.3c0 5.4 6.4 11.6 6.7 11.9a.85.85 0 0 0 1.2 0c.3-.3 6.7-6.5 6.7-11.9A7.3 7.3 0 0 0 12 2.2zm0 10.1a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z"/></svg><span>أفرع الموصل</span></p>
     <ul class="branches"><li>الزهور</li><li>الضباط</li><li>الشرطة</li><li>دجلة ستي</li></ul>
   </div>
   <div class="land-cta">
     <button class="y-btn play-now" id="playNow">العب الآن ▶</button>
     <p class="land-note">العب واربح وجبات وخصومات من كودو كودو</p>
+    <a class="ig" href="https://www.instagram.com/kudo.mosul/" target="_blank" rel="noopener noreferrer"><svg class="cam-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5h3.2l1.8-2.8h7l1.8 2.8h3.2v10.8H3.5z"/><circle cx="12" cy="13.6" r="3.6"/></svg><span>تابعنا على إنستغرام</span><b dir="ltr">@kudo.mosul</b></a>
   </div>
   <div class="by">By <b class="companyName"></b></div>
 </section>
@@ -245,6 +253,7 @@
 
   <div class="foot">
     <div id="ruleTxt">لعبة وحدة كل 24 ساعة لكل تلفون</div>
+    <a class="ig" href="https://www.instagram.com/kudo.mosul/" target="_blank" rel="noopener noreferrer"><svg class="cam-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5h3.2l1.8-2.8h7l1.8 2.8h3.2v10.8H3.5z"/><circle cx="12" cy="13.6" r="3.6"/></svg><span>تابعنا على إنستغرام</span><b dir="ltr">@kudo.mosul</b></a>
     <div class="by">By <b class="companyName"></b></div>
   </div>
 </section>
