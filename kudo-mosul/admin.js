@@ -53,7 +53,8 @@ async function resume(){
 /* ---------- التبويبات ---------- */
 function tab(name){
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
-  ["perf","diff","set"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==name));
+  ["perf","top","diff","set"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==name));
+  $("period").classList.toggle("hidden", !(name==="perf"||name==="top"));
   window.scrollTo(0,0);
 }
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
@@ -74,6 +75,7 @@ async function loadOverview(){
 }
 function drawOverview(r){
   $("rangeTxt").textContent=PERIOD_TXT[r.period]||PERIOD_TXT.day;
+  $("topTitle").textContent="🏆 أفضل اللاعبين — "+({day:"اليوم",week:"آخر 7 أيام",month:"آخر 30 يوم"}[r.period]||"اليوم");
   const t=r.totals||{};
   $("tPlays").textContent=t.plays||0; $("tPlayers").textContent=t.players||0; $("tPassed").textContent=t.passed||0;
   $("tWon").textContent=t.won||0; $("tRedeemed").textContent=t.redeemed||0;
