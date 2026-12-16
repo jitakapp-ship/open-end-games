@@ -126,6 +126,9 @@
   .num button{height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--text);font-size:1.4rem;font-weight:900;cursor:pointer}
   .num input{margin:0;text-align:center;font-size:1.4rem;font-weight:900}
   .sec h2{font-size:1.05rem;margin:0 0 8px}
+  .psum{background:#2a0006;border:1px solid rgba(255,199,44,.45);border-radius:14px;padding:12px 14px;margin:0 0 12px;line-height:1.9;font-size:.92rem}
+  .psum b{color:var(--accent)}
+  .psum .warn{color:var(--warn);font-weight:700}
 </style>
 </head>
 <body>
@@ -240,7 +243,8 @@
       </div>
       <div class="card">
         <b>🎁 الجوائز (وجبات وخصومات)</b>
-        <p class="small" style="margin-top:6px">كل وجبة إلها نسبة فوز: <b>1%</b> يعني من كل 100 زبون ينجح باللعبة، تقريباً واحد يربحها. الحد اليومي: فارغ = بدون حد خاص. الجائزة تكدر تكون وجبة أو خصم بنسبة تحددها، وتكدر تحدد أي جائزة بأي لعبة تطلع.</p>
+        <p class="small" style="margin-top:6px">نسب الجوائز <b>تنجمع</b>: إذا مجموعها 10% → من كل 100 زبون ينجح، تقريباً 10 يربحون. إذا المجموع 100% أو أكثر → كل اللي ينجح يربح جائزة (لحد ما تخلص الجوائز). الجائزة اللي خلص حدها اليومي تطلع من السحبة. الحد اليومي: فارغ = بدون حد خاص.</p>
+        <div class="psum" id="prizeSum"></div>
         <div id="meals"></div>
         <button class="btn ghost" id="addMeal">+ إضافة جائزة</button>
       </div>
@@ -252,6 +256,6 @@
 
 <script src="config.js?v=5"></script>
 <script src="api.js?v=5"></script>
-<script src="admin.js?v=2"></script>
+<script src="admin.js?v=3"></script>
 </body>
 </html>

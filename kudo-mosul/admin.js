@@ -166,6 +166,7 @@ function applySettings(r){
   $("wr").value=Math.round(r.win_percent); $("lim").value=r.daily_prize_limit; $("strict").checked=r.strict_lock!==false; wrHint();
   $("interval").value=r.prize_interval_minutes??60; $("oneWin").checked=r.one_win_per_customer!==false;
   OWNER_GAMES=Array.isArray(r.games)?r.games:[];
+  LAST_SET=r;
   DIFF={targets:Object.assign({},r.targets||{}),levels:Object.assign({},r.levels||{}),seconds:Object.assign({},r.seconds||{})};
   drawDiff(); renderMeals(r.prizes);
 }
@@ -195,10 +196,33 @@ $("saveOwner").onclick=ownerSave;
 
 /* ---------- الجوائز ---------- */
 const DAY_NAMES=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
+let LAST_SET=null;
 function renderMeals(list){
   const box=$("meals"); box.innerHTML="";
   (list||[]).forEach(m=>box.appendChild(mealCard(m)));
   $("wrBlock").classList.toggle("hidden", (list||[]).length>0);
+  prizeSummary(list||[]);
+}
+// ملخص يوضح شنو راح يصير فعلاً بالإعدادات الحالية
+function prizeSummary(list){
+  const on=list.filter(m=>m.active!==false && Number(m.percent)>0);
+  const box=$("prizeSum");
+  if(!on.length){ box.innerHTML=""; box.style.display="none"; return; }
+  box.style.display="";
+  const sum=on.reduce((a,m)=>a+Number(m.percent),0);
+  const limited=on.every(m=>m.daily_limit!=null);
+  const cap=limited?on.reduce((a,m)=>a+Number(m.daily_limit),0):null;
+  const s=LAST_SET||{}; const dayCap=s.daily_prize_limit, gap=s.prize_interval_minutes||0;
+  const real=cap==null?dayCap:Math.min(cap,dayCap??cap);
+  const lines=[];
+  lines.push(`🎯 فرصة الفوز لكل واحد ينجح: <b>${sum>=100?"100% — كل اللي ينجح يربح":(Math.round(sum*10)/10)+"%"}</b>`);
+  if(real!=null) lines.push(`🎁 أقصى عدد هدايا باليوم: <b>${real}</b>`+(cap!=null&&dayCap!=null&&cap>dayCap?` (الحد العام ${dayCap} أقل من مجموع حدود الجوائز ${cap})`:""));
+  if(gap>0&&real) {
+    const mins=real*gap, h=Math.floor(mins/60), m=mins%60;
+    lines.push(`⏱️ جائزة وحدة كل <b>${gap}</b> دقيقة كحد أقصى ← بوقت الزحمة الهدايا تخلص بعد تقريباً <b>${h?h+" ساعة ":""}${m?m+" دقيقة":""}</b>`);
+    if(sum>=100 && mins<360) lines.push(`<span class="warn">⚠️ الهدايا راح تخلص بسرعة. حتى تتوزع على اليوم كله (مثلاً 12 ساعة) خلي المدة بين جائزة وجائزة تقريباً ${Math.max(gap,Math.round(720/real))} دقيقة.</span>`);
+  }
+  box.innerHTML=lines.join("<br>");
 }
 function mealCard(m){
   m=m||{id:null,name:"",kind:"meal",discount:null,percent:1,daily_limit:null,weekdays:[],active:true};
