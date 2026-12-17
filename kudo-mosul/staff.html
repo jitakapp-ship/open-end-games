@@ -121,8 +121,8 @@
     </header>
 
     <div class="card">
-      <label for="code">رمز الكوبون</label>
-      <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC12">
+      <label for="code">رمز الكوبون (لعبة أو واتساب)</label>
+      <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC12 أو KU12345">
       <p class="err" id="codeErr"></p>
       <button class="btn" id="checkBtn">تحقق</button>
 
@@ -131,8 +131,9 @@
         <div class="prize" id="resPrize"></div>
         <dl>
           <dt>الرمز</dt><dd id="resCode" dir="ltr" style="text-align:right"></dd>
-          <dt>اللعبة</dt><dd id="resGame"></dd>
-          <dt>وقت الربح</dt><dd id="resTime"></dd>
+          <dt id="resGameL">اللعبة</dt><dd id="resGame"></dd>
+          <dt id="resCustL">الزبون</dt><dd id="resCust"></dd>
+          <dt id="resTimeL">وقت الربح</dt><dd id="resTime"></dd>
           <dt id="resUsedL">وقت الاستخدام</dt><dd id="resUsed"></dd>
           <dt id="resBranchL">استُخدم بفرع</dt><dd id="resBranch"></dd>
         </dl>
@@ -146,6 +147,6 @@
 
 <script src="config.js?v=5"></script>
 <script src="api.js?v=5"></script>
-<script src="staff.js?v=4"></script>
+<script src="staff.js?v=5"></script>
 </body>
 </html>

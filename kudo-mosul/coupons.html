@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="assets/logo.png">
+<meta name="theme-color" content="#B0001A">
+<title>كوبونات الواتساب — KUDO KUDO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#14110f;--card:#221c18;--line:rgba(255,255,255,.09);--text:#fff7ec;--muted:#b9a897;--accent:#F2A541;--ok:#3fbf7f;--bad:#ff5a4f;--warn:#f5c04a}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+  button,input{font-family:inherit}
+  .wrap{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  header h1{font-size:1.25rem;margin:0}
+  header small{color:var(--muted);display:block;font-weight:400}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+  label{display:block;font-size:.9rem;color:var(--muted);margin:0 0 6px}
+  input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#16120f;color:var(--text);font-size:1.05rem;margin-bottom:12px;outline:none}
+  input:focus{border-color:var(--accent)}
+  #code{font-size:1.6rem;font-weight:900;letter-spacing:3px;text-align:center;direction:ltr;text-transform:uppercase;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .btn{width:100%;border:0;border-radius:12px;padding:13px;font-size:1.05rem;font-weight:900;background:var(--accent);color:#1a1410;cursor:pointer}
+  .btn:disabled{opacity:.5}
+  .btn.ok{background:var(--ok);color:#06210f}
+  .link{background:none;border:0;color:var(--muted);cursor:pointer;font-size:.9rem;text-decoration:underline}
+  .err{color:var(--bad);font-weight:700;min-height:1.4em;margin:0 0 8px}
+  .res{border-radius:16px;padding:16px;margin-top:14px;display:none}
+  .res.show{display:block}
+  .res.valid{background:rgba(63,191,127,.12);border:1px solid rgba(63,191,127,.45)}
+  .res.used{background:rgba(255,90,79,.1);border:1px solid rgba(255,90,79,.45)}
+  .res.expired{background:rgba(245,192,74,.1);border:1px solid rgba(245,192,74,.45)}
+  .res h2{margin:0 0 6px;font-size:1.3rem}
+  .res .prize{font-size:1.7rem;font-weight:900;color:var(--accent);margin:4px 0 10px}
+  .res dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 12px;font-size:.95rem}
+  .res dt{color:var(--muted)}
+  .res dd{margin:0;font-weight:700}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+  .stat{background:#16120f;border-radius:12px;padding:10px 4px}
+  .stat b{display:block;font-size:1.5rem}
+  .stat span{font-size:.78rem;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:12px}
+  th,td{padding:7px 4px;text-align:center;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:700}
+  .row{display:flex;justify-content:space-between;align-items:center}
+  .foot{text-align:center;color:var(--muted);font-size:.78rem;margin-top:24px}
+  .hidden{display:none}
+  /* ---- KUDO KUDO ---- */
+  :root{--bg:#2a0006;--card:#4a0610;--line:rgba(255,199,44,.22);--text:#fff;--muted:#ffcfc6;--accent:#FFC72C}
+  body{background:linear-gradient(180deg,#B0001A 0%,#6b0010 40%,#2a0006 100%);background-attachment:fixed}
+  header h1{font-family:'Lalezar','Cairo',sans-serif;font-weight:400;font-size:1.6rem}
+  .kbrand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .kbrand img{width:54px;height:54px;border-radius:14px;background:#fff;padding:4px}
+  .kbrand b{font-family:'Lalezar','Cairo',sans-serif;font-weight:400;font-size:1.5rem;direction:ltr}
+  .btn{background:linear-gradient(180deg,#FFD84D,#FFB000);color:#3d0006}
+  input{background:#2a0006}
+
+  .meal{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#16120f}
+  .meal.off{opacity:.55}
+  .meal .top{display:flex;gap:10px;align-items:center}
+  .meal .top input[type=text],.meal .top input[type=number]{margin:0;flex:1;font-weight:700}
+  .sw{display:flex;align-items:center;gap:6px;color:var(--text);font-size:.9rem;white-space:nowrap;margin:0;cursor:pointer}
+  .sw input{width:22px;height:22px;margin:0;accent-color:var(--ok)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .two label{margin:0 0 4px}
+  .two input{margin:0}
+  .days{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}
+  .day{flex:1;min-width:42px;padding:7px 0;border-radius:9px;border:1px solid var(--line);background:none;color:var(--muted);font-family:inherit;font-size:.8rem;cursor:pointer}
+  .day.on{background:var(--accent);color:#1a1410;border-color:var(--accent);font-weight:700}
+  .mrow{display:flex;gap:10px;align-items:center}
+  .mrow .btn{width:auto;padding:10px 18px;font-size:.95rem}
+  .mmsg{font-size:.85rem;font-weight:700}
+  .small{font-size:.85rem;color:var(--muted);margin:0 0 10px;line-height:1.7}
+  .pw{position:relative}
+  .pw input{padding-left:52px}
+  .pw .eye{position:absolute;left:6px;top:6px;width:42px;height:40px;border:0;border-radius:10px;background:rgba(255,255,255,.08);color:var(--text);font-size:1.1rem;cursor:pointer}
+  .pw .eye.on{background:var(--accent);color:#3d0006}
+  .note{color:var(--warn);font-weight:700;margin:0 0 8px;line-height:1.7}
+  .note:empty{display:none}
+  #devCount{display:block;color:var(--accent);font-weight:700;font-size:.85rem;margin-top:2px}
+  #devCount:empty{display:none}
+  input[type=range]{padding:0;border:0;background:none;accent-color:var(--accent);height:34px;margin:4px 0 6px}
+  .btn.ghost{background:rgba(255,255,255,.08);color:var(--text)}
+  .big{font-size:1.6rem;font-weight:900;color:var(--accent)}
+  .okmsg{color:var(--ok);font-weight:700;min-height:1.4em;margin:0 0 8px}
+  .branches{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+  .branches button{padding:12px 6px;border-radius:12px;border:1px solid var(--line);background:#2a0006;color:var(--text);font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer}
+  .branches button.on{background:var(--accent);color:#3d0006;border-color:var(--accent)}
+  #branchTitle{font-size:1.5rem}
+
+  /* ---- الإدارة ---- */
+  .wrap{max-width:720px}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 14px;position:sticky;top:0;z-index:5;padding:6px 0;background:linear-gradient(180deg,#8a0014 70%,transparent)}
+  .tabs button,.seg button{padding:11px 4px;border-radius:12px;border:1px solid var(--line);background:rgba(42,0,6,.85);color:var(--text);font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+  .tabs button.on,.seg button.on{background:var(--accent);color:#3d0006;border-color:var(--accent)}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
+  .tabs button{font-size:.85rem;padding:11px 2px;line-height:1.3}
+  .stats5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+  @media(max-width:480px){.stats5{grid-template-columns:repeat(3,1fr)}}
+  .stat{background:#2a0006}
+  .bar{display:grid;grid-template-columns:90px 1fr 44px;gap:8px;align-items:center;margin:8px 0}
+  .bar .nm{font-weight:700}
+  .bar .tr{height:16px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}
+  .bar .fl{height:100%;background:linear-gradient(90deg,#FFB000,#FFD84D);border-radius:999px;min-width:2px}
+  .bar .n{font-weight:900;text-align:left}
+  .crown{color:var(--accent);font-size:.8rem;margin-right:4px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
+  .chips button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font-family:inherit;font-weight:700;cursor:pointer}
+  .chips button.on{background:var(--accent);color:#3d0006;border-color:var(--accent)}
+  .top li{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+  .top ol{list-style:none;margin:0;padding:0}
+  .top .rk{font-size:1.15rem;text-align:center;font-weight:900}
+  .top .who b{font-family:ui-monospace,Menlo,monospace;letter-spacing:1px}
+  .top .who small{display:block;color:var(--muted)}
+  .top .sc{font-size:1.3rem;font-weight:900;color:var(--accent)}
+  .empty{color:var(--muted);text-align:center;padding:14px 0;margin:0}
+  .gcard{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px;background:#2a0006}
+  .gcard h3{margin:0 0 10px;font-size:1.1rem}
+  .num{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;align-items:center;margin:0 0 12px}
+  .num button{height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--text);font-size:1.4rem;font-weight:900;cursor:pointer}
+  .num input{margin:0;text-align:center;font-size:1.4rem;font-weight:900}
+  .sec h2{font-size:1.05rem;margin:0 0 8px}
+  .psum{background:#2a0006;border:1px solid rgba(255,199,44,.45);border-radius:14px;padding:12px 14px;margin:0 0 12px;line-height:1.9;font-size:.92rem}
+  .psum b{color:var(--accent)}
+  .psum .warn{color:var(--warn);font-weight:700}
+
+  /* ---- كوبونات الواتساب ---- */
+  .filters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
+  .filters button{padding:10px 4px;border-radius:14px;border:1px solid var(--line);background:#2a0006;color:var(--text);font-family:inherit;cursor:pointer;line-height:1.35}
+  .filters button b{display:block;font-size:1.35rem;color:var(--accent)}
+  .filters button span{font-size:.8rem;font-weight:700}
+  .filters button.on{background:var(--accent);border-color:var(--accent)}
+  .filters button.on b,.filters button.on span{color:#3d0006}
+  .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
+  .acts button{padding:12px 4px;border-radius:12px;border:1px solid var(--line);background:rgba(42,0,6,.85);color:var(--text);font-family:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+  .acts button.on{background:var(--accent);color:#3d0006;border-color:var(--accent)}
+  .gifts{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
+  .gifts button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);font-family:inherit;font-size:.85rem;cursor:pointer}
+  .gifts button.on{background:var(--accent);color:#3d0006;border-color:var(--accent)}
+  textarea{width:100%;min-height:120px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#2a0006;color:var(--text);font-family:inherit;font-size:1rem;line-height:1.7;margin:0 0 12px;resize:vertical}
+  .wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border-radius:14px;border:0;background:#1faa59;color:#fff;font-family:inherit;font-size:1.1rem;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #13763d}
+  .wa.off{opacity:.45;filter:grayscale(.6)}
+  .wa.done{background:#2a0006;color:var(--muted);box-shadow:none;border:1px solid var(--line)}
+  .wa svg{width:22px;height:22px}
+  .preview{white-space:pre-wrap;background:#fff;color:#111;border-radius:14px 14px 4px 14px;padding:12px 14px;margin:10px 0 12px;font-size:.95rem;line-height:1.7;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  .codebig{font-family:ui-monospace,Menlo,monospace;font-size:1.6rem;font-weight:900;letter-spacing:2px;color:var(--accent);text-align:center;margin:6px 0}
+  .item{border-bottom:1px solid var(--line);padding:12px 0}
+  .item:last-child{border-bottom:0}
+  .item .t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .item .who b{display:block}
+  .item .who small{color:var(--muted)}
+  .item code{font-family:ui-monospace,Menlo,monospace;font-weight:800;letter-spacing:1px;color:var(--accent)}
+  .chip{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .chip.unsent{background:#5a4200;color:#ffd76a}
+  .chip.sent{background:#0f3d63;color:#9fd2ff}
+  .chip.redeemed{background:#0d4d2c;color:#8ff0b8}
+  .chip.cancelled,.chip.expired{background:#3a3a3a;color:#ccc}
+  .item .row2{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .item .row2 a,.item .row2 button{flex:1;min-width:90px;padding:9px 6px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--text);font-family:inherit;font-weight:700;font-size:.85rem;text-align:center;text-decoration:none;cursor:pointer}
+  .item .row2 a.send{background:#1faa59;border-color:#1faa59;color:#fff}
+  .queue .pos{text-align:center;color:var(--muted);margin:0 0 6px}
+  .hint{background:rgba(255,199,44,.1);border:1px solid rgba(255,199,44,.35);border-radius:12px;padding:10px 12px;font-size:.85rem;line-height:1.8;margin:0 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kbrand"><img src="assets/logo.png" alt="KUDO KUDO"><div><b>KUDO KUDO</b><div style="color:var(--muted);font-size:.85rem">كوبونات الواتساب</div></div></div>
+
+  <section id="login">
+    <header><h1>📲 كوبونات الواتساب<small>هدية للزبون برسالة واتساب + كود يستخدم مرة وحدة</small></h1></header>
+    <div class="card">
+      <label for="pin">كلمة سر الإدارة</label>
+      <div class="pw"><input id="pin" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" placeholder="••••••••"><button type="button" class="eye" data-for="pin" aria-label="إظهار كلمة السر">👁</button></div>
+      <p class="err" id="loginErr"></p>
+      <button class="btn" id="loginBtn">دخول</button>
+    </div>
+  </section>
+
+  <section id="panel" class="hidden">
+    <header>
+      <h1>📲 كوبونات الواتساب<small><a href="admin.html" style="color:var(--muted)">← الإدارة</a></small></h1>
+      <button class="link" id="logout">خروج</button>
+    </header>
+
+    <div class="hint" id="senderHint"></div>
+
+    <!-- إرسال هدية -->
+    <div class="card">
+      <b style="font-size:1.1rem">🎁 إرسال هدية لزبون</b>
+      <label for="oPhone" style="margin-top:12px">رقم الزبون</label>
+      <input id="oPhone" type="tel" inputmode="tel" dir="ltr" placeholder="07XXXXXXXXX" autocomplete="off">
+      <p class="small" id="phoneNote" style="margin:-6px 0 10px"></p>
+      <label for="oName">اسم الزبون (اختياري)</label>
+      <input id="oName" type="text" maxlength="60" placeholder="مثلاً: أحمد" autocomplete="off">
+      <label for="oGift">الهدية</label>
+      <div class="gifts" data-for="oGift"></div>
+      <input id="oGift" type="text" maxlength="80" placeholder="اكتب الهدية أو اختار من فوق">
+      <label>كود الهدية</label>
+      <div class="codebig" id="oCode" dir="ltr">…</div>
+      <div class="preview" id="oPreview" dir="auto"></div>
+      <p class="err" id="oErr"></p>
+      <a class="wa" id="oSend" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.3 2 2.3 4.1 4.5 4.6l1.2-1.1 1.8.8"/></svg><span>إرسال بالواتساب</span></a>
+      <p class="okmsg" id="oOk" style="text-align:center;margin-top:10px"></p>
+    </div>
+
+    <div class="acts" style="grid-template-columns:1fr">
+      <button type="button" data-a="msg">✉️ الرسالة الجاهزة ورقم الإدارة</button>
+    </div>
+    <div class="card hidden" id="boxMsg">
+      <label for="sender">رقم واتساب الإدارة (اللي يرسل)</label>
+      <input id="sender" type="tel" inputmode="tel" dir="ltr" placeholder="07XXXXXXXXX">
+      <label for="tpl">الرسالة الجاهزة</label>
+      <p class="small" style="margin-top:-2px">هذني الكلمات تتبدل تلقائياً: <b>{الاسم}</b> <b>{الهدية}</b> <b>{الكود}</b>. إذا شلت <b>{الكود}</b>، الكود ينضاف تلقائياً بآخر الرسالة.</p>
+      <textarea id="tpl" dir="auto" style="min-height:220px"></textarea>
+      <p class="err" id="tErr"></p>
+      <p class="okmsg" id="tOk"></p>
+      <button class="btn" id="tSave">حفظ</button>
+    </div>
+
+    <div class="filters" id="filters">
+      <button type="button" data-f="all" class="on"><b id="cAll">0</b><span>كل اللي انرسلتلهم</span></button>
+      <button type="button" data-f="redeemed"><b id="cRedeemed">0</b><span>✅ استلموا</span></button>
+      <button type="button" data-f="waiting"><b id="cWaiting">0</b><span>⏳ ما استلموا</span></button>
+    </div>
+    <div class="filters" style="grid-template-columns:1fr;margin-top:-6px">
+      <button type="button" data-f="cancelled" style="padding:8px"><span>ملغية / منتهية: <b id="cCancelled" style="display:inline;font-size:1rem">0</b></span></button>
+    </div>
+
+    <!-- القائمة -->
+    <div class="card">
+      <div class="row"><b id="listTitle">كل الكوبونات</b><button class="link" id="refresh">تحديث</button></div>
+      <input id="search" type="search" placeholder="🔎 بحث برقم، اسم أو كود" style="margin-top:10px" autocomplete="off">
+      <p class="small" id="pendingNote" style="color:var(--warn)"></p>
+      <div id="list"></div>
+      <button class="btn ghost hidden" id="more">عرض المزيد</button>
+    </div>
+  </section>
+
+  <div class="foot">مقدّم من <b id="company"></b></div>
+</div>
+
+<script src="config.js?v=5"></script>
+<script src="api.js?v=5"></script>
+<script src="coupons.js?v=2"></script>
+</body>
+</html>

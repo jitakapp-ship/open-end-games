@@ -3,7 +3,7 @@
    الإحصائيات والإعدادات صارت بصفحة الإدارة (admin.html). */
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.innerHTML = ""; } }
 const $=id=>document.getElementById(id);
-const GAME_NAMES={catch:"مطر الكرسبي",delivery:"توصيل كودو السريع",xmas:"كودو البطل"};
+const GAME_NAMES={catch:"مطر الكرسبي",delivery:"توصيل كودو السريع",xmas:"كودو البطل",whatsapp:"📲 كوبون واتساب"};
 const SLUG="kudo-kudo-mosul";
 const SKEY="kk_staff_v3", BKEY="kk_branch";
 const DEFAULT_BRANCHES=["الزهور","الضباط","الشرطة","دجلة ستي"];
@@ -104,14 +104,21 @@ async function check(){
 function render(p, expired){
   const box=$("res");
   let cls="valid", title="✅ كوبون صالح — فائز";
+  const wa=p.game==="whatsapp";
   if(p.redeemed){ cls="used"; title="⛔ هذا الكوبون مستخدم سابقاً"; }
-  else if(expired){ cls="expired"; title="⚠️ الكوبون منتهي (مو من اليوم)"; }
+  else if(wa&&p.cancelled){ cls="expired"; title="⛔ هذا الكوبون ملغي من الإدارة"; }
+  else if(expired){ cls="expired"; title= wa ? "⚠️ الكوبون منتهي"+(p.expires_on?" (كان صالح لحد "+p.expires_on+")":"") : "⚠️ الكوبون منتهي (مو من اليوم)"; }
+  else if(wa){ title="✅ كوبون واتساب صالح"; }
   box.className="res show "+cls;
   $("resTitle").textContent=title;
   $("resPrize").textContent="🎁 "+(p.prize||"هدية");
   $("resCode").textContent=p.code;
   $("resGame").textContent=GAME_NAMES[p.game]||p.game;
+  $("resGameL").textContent=p.game==="whatsapp"?"النوع":"اللعبة";
+  const cust=p.game==="whatsapp"?[p.customer,p.phone?"\u2066"+p.phone+"\u2069":""].filter(Boolean).join(" · "):"";
+  $("resCust").textContent=cust; $("resCust").style.display=$("resCustL").style.display=cust?"block":"none";
   $("resTime").textContent=fmt(p.finished_at);
+  $("resTimeL").textContent=p.game==="whatsapp"?"وقت الإرسال":"وقت الربح";
   $("resUsed").textContent=fmt(p.redeemed_at);
   $("resBranch").textContent=p.redeemed_branch||"—";
   const used=!!p.redeemed;
