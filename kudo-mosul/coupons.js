@@ -5,7 +5,7 @@
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.innerHTML = ""; } }
 const $=id=>document.getElementById(id);
 const SLUG="kudo-kudo-mosul";
-const AKEY="kk_admin", PKEY="kk_coupon_pending", RKEY="kk_coupon_reserved";
+const AKEY="kk_coupon_admin", PKEY="kk_coupon_pending", RKEY="kk_coupon_reserved";   // جلسة منفصلة عن إدارة الألعاب
 const EXTRA_GIFTS=["منقوشة بالجبن","منقوشة زعتر بالجبن","منقوشة محمرة"];
 let PIN="", TPL="", SENDER="", FILTER="all", SEARCH="", OFFSET=0, TOTAL=0, ITEMS=[], GIFTS=[];
 let RES=null;            // الكود المحجوز {id, code}
@@ -63,7 +63,7 @@ async function login(){
   const pin=$("pin").value.trim(); if(!pin){ $("loginErr").textContent="اكتب كلمة السر"; return; }
   $("loginBtn").disabled=true; $("loginErr").textContent="";
   try{
-    const r=await api("game_owner_get",{p_slug:SLUG,p_pin:pin});
+    const r=await api("game_owner_get",{p_slug:SLUG,p_pin:pin,p_view:"coupon_settings"});
     if(!r||r.error){ $("loginErr").textContent="كلمة السر غلط"; return; }
     PIN=pin; $("pin").value=""; try{ sessionStorage.setItem(AKEY,PIN); }catch(e){}
     openPanel(r);
@@ -76,7 +76,7 @@ function openPanel(s){
   $("login").classList.add("hidden"); $("panel").classList.remove("hidden");
   TPL=s.coupon_template||""; $("tpl").value=TPL;
   SENDER=s.coupon_sender||""; $("sender").value=SENDER; showSender();
-  GIFTS=[...new Set([...(s.prizes||[]).filter(p=>p.active!==false).map(p=>p.name), ...EXTRA_GIFTS])];
+  GIFTS=[...new Set([...EXTRA_GIFTS, ...(s.gifts||[])])];
   document.querySelectorAll(".gifts").forEach(drawGifts);
   if(!s.coupon_prefix){ $("oErr").textContent="⚠️ الكوبونات مو مفعّلة بعد — شغّل ملف SQL v17"; }
   else reserve();
@@ -84,7 +84,7 @@ function openPanel(s){
   loadList(true);
 }
 async function resume(){
-  try{ const r=await api("game_owner_get",{p_slug:SLUG,p_pin:PIN}); if(!r||r.error) return logout(""); openPanel(r); }
+  try{ const r=await api("game_owner_get",{p_slug:SLUG,p_pin:PIN,p_view:"coupon_settings"}); if(!r||r.error) return logout(""); openPanel(r); }
   catch(e){ logout("ما كدرنا نتصل — حاول مرة ثانية"); }
 }
 function showSender(){
